@@ -4,7 +4,7 @@ Here are a few useful recipes on how to leverage Easypick to create awesome cust
 ## Command palette
 to create a "command palette" style picker that executes vim commands add this to your config
 ```
--- a list of command that you want to pick from
+-- a list of commands that you want to pick from
 local list = [[
 << EOF
 :PackerInstall
