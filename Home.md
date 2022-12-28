@@ -1,6 +1,27 @@
 Welcome to the easypick.nvim wiki!
 # Recipes
 Here are a few useful recipes on how to leverage Easypick to create awesome custom pickers!
+## Make targets
+Here is an example of a picker that lists make targets and executes them in Floaterm
+```
+local list_make_targets = [[
+make -qp |
+awk -F':' '/^[a-zA-Z0-9][^$#\/\t=]*:([^=]|$)/ {split($1,A,/ /);for(i in A)print A[i]}' |
+grep -wv Makefile
+]]
+
+easypick.setup({
+	pickers = {
+		{
+			name = "make_targets",
+			command = list_make_targets,
+			action = easypick.actions.nvim_command("FloatermNew make"),
+			opts = require('telescope.themes').get_dropdown({})
+		}
+	}
+})
+```
+
 ## Command palette
 to create a "command palette" style picker that executes vim commands add this to your config
 ```
