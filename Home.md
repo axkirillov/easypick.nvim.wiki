@@ -19,7 +19,7 @@ easypick.setup({
 			name = "command_palette",
 			command = "cat " .. list,
                         -- pass a pre-configured action that runs the command
-			action = easypick.actions.run_nvim_command,
+			action = easypick.actions.nvim_command(),
                         -- you can specify any theme you want, but the dropdown looks good for this example =)
 			opts = require('telescope.themes').get_dropdown({})
 		}
