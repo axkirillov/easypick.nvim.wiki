@@ -15,7 +15,7 @@ easypick.setup({
 		{
 			name = "make_targets",
 			command = list_make_targets,
-			action = easypick.actions.nvim_command("FloatermNew make"),
+			action = easypick.actions.nvim_commandf("FloatermNew make %s"),
 			opts = require('telescope.themes').get_dropdown({})
 		}
 	}
@@ -40,7 +40,7 @@ easypick.setup({
 			name = "command_palette",
 			command = "cat " .. list,
                         -- pass a pre-configured action that runs the command
-			action = easypick.actions.nvim_command(),
+			action = easypick.actions.nvim_commandf("%s"),
                         -- you can specify any theme you want, but the dropdown looks good for this example =)
 			opts = require('telescope.themes').get_dropdown({})
 		}
